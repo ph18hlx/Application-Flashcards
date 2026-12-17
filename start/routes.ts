@@ -19,10 +19,10 @@ router.on('/').redirectToPath('/my-decks').as('home')
 router
   .group(() => {
     router.get('/signup', [NewAccountController, 'create']).as('signup')
-    router.post('/signup', [NewAccountController, 'store']).as('signup.store')
+    router.post('/signup', [NewAccountController, 'store']).as('store-signup')
 
     router.get('/login', [SessionController, 'create']).as('login')
-    router.post('/login', [SessionController, 'store']).as('login.store')
+    router.post('/login', [SessionController, 'store']).as('store-login')
   })
   .use(middleware.guest())
 

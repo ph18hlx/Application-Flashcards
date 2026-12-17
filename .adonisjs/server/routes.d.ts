@@ -6,9 +6,9 @@ export type ScannedRoutes = {
   ALL: {
     'home': { paramsTuple?: []; params?: {} }
     'signup': { paramsTuple?: []; params?: {} }
-    'signup.store': { paramsTuple?: []; params?: {} }
+    'store-signup': { paramsTuple?: []; params?: {} }
     'login': { paramsTuple?: []; params?: {} }
-    'login.store': { paramsTuple?: []; params?: {} }
+    'store-login': { paramsTuple?: []; params?: {} }
     'logout': { paramsTuple?: []; params?: {} }
     'decks': { paramsTuple?: []; params?: {} }
     'my-decks': { paramsTuple?: []; params?: {} }
@@ -56,6 +56,8 @@ export type ScannedRoutes = {
     'edit-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
+    'store-signup': { paramsTuple?: []; params?: {} }
+    'store-login': { paramsTuple?: []; params?: {} }
     'logout': { paramsTuple?: []; params?: {} }
     'store-deck': { paramsTuple?: []; params?: {} }
     'update-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
