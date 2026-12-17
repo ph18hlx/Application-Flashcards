@@ -1,0 +1,44 @@
+@layouts.app({ title: 'Ajouter une flashcard' })
+  <div class="page page--narrow">
+    <header class="page__header">
+      <div>
+        <h1 class="page__title">Ajouter une flashcard</h1>
+        <p class="page__description">Deck : {{ deck.title }}</p>
+      </div>
+    </header>
+
+    <form action="{{ urlFor('store-flashcard', { id: deck.id }) }}" method="POST" class="form">
+      <div class="field">
+        <label for="question" class="field__label">Question *</label>
+        <input
+          type="text"
+          id="question"
+          name="question"
+          class="field__input"
+          value="{{ old('question') || '' }}"
+        />
+        @if(flashMessages.has('inputErrorsBag.question'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.question')[0] }}</p>
+        @end
+      </div>
+
+      <div class="field">
+        <label for="answer" class="field__label">Réponse *</label>
+        <textarea
+          id="answer"
+          name="answer"
+          rows="3"
+          class="field__input"
+        >{{ old('answer') || '' }}</textarea>
+        @if(flashMessages.has('inputErrorsBag.answer'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.answer')[0] }}</p>
+        @end
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ urlFor('deck-details', { id: deck.id }) }}" class="btn btn--ghost">Annuler</a>
+        <button type="submit" class="btn btn--primary">Ajouter</button>
+      </div>
+    </form>
+  </div>
+@end

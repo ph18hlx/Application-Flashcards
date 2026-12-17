@@ -1,0 +1,50 @@
+@layouts.app({ title: 'Modifier la flashcard' })
+  <div class="page page--narrow">
+    <header class="page__header">
+      <div>
+        <h1 class="page__title">Modifier la flashcard</h1>
+        <p class="page__description">Deck : {{ flashcard.deck.title }}</p>
+      </div>
+    </header>
+
+    <form
+      action="{{ urlFor('update-flashcard', { id: flashcard.id }) }}"
+      method="POST"
+      class="form"
+    >
+      <div class="field">
+        <label for="question" class="field__label">Question *</label>
+        <input
+          type="text"
+          id="question"
+          name="question"
+          class="field__input"
+          value="{{ old('question') || flashcard.question }}"
+        />
+        @if(flashMessages.has('inputErrorsBag.question'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.question')[0] }}</p>
+        @end
+      </div>
+
+      <div class="field">
+        <label for="answer" class="field__label">Réponse *</label>
+        <textarea
+          id="answer"
+          name="answer"
+          rows="3"
+          class="field__input"
+        >{{ old('answer') || flashcard.answer }}</textarea>
+        @if(flashMessages.has('inputErrorsBag.answer'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.answer')[0] }}</p>
+        @end
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ urlFor('deck-details', { id: flashcard.deckId }) }}" class="btn btn--ghost">
+          Annuler
+        </a>
+        <button type="submit" class="btn btn--primary">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+@end

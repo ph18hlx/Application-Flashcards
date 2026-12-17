@@ -5,6 +5,7 @@
 
 export const controllers = {
   Decks: () => import('#controllers/decks_controller'),
+  Flashcards: () => import('#controllers/flashcards_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Session: () => import('#controllers/session_controller'),
 }

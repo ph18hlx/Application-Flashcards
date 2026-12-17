@@ -11,6 +11,9 @@
         <a href="{{ urlFor('edit-deck', { id: deck.id }) }}" class="btn btn--secondary btn--sm">
           Modifier le deck
         </a>
+        <a href="{{ urlFor('add-flashcard', { id: deck.id }) }}" class="btn btn--primary btn--sm">
+          Ajouter une flashcard
+        </a>
       </div>
     </header>
 
@@ -25,6 +28,7 @@
           <tr>
             <th>Question</th>
             <th>Réponse</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -32,6 +36,27 @@
             <tr>
               <td>{{ flashcard.question }}</td>
               <td>{{ flashcard.answer }}</td>
+              <td class="table__actions">
+                <a
+                  href="{{ urlFor('flashcard-details', { id: flashcard.id }) }}"
+                  class="btn btn--ghost btn--sm"
+                >
+                  Voir
+                </a>
+                <a
+                  href="{{ urlFor('edit-flashcard', { id: flashcard.id }) }}"
+                  class="btn btn--secondary btn--sm"
+                >
+                  Modifier
+                </a>
+                <form
+                  action="{{ urlFor('delete-flashcard', { id: flashcard.id }) }}"
+                  method="POST"
+                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette flashcard ?')"
+                >
+                  <button type="submit" class="btn btn--danger btn--sm">Supprimer</button>
+                </form>
+              </td>
             </tr>
           @end
         </tbody>

@@ -1,0 +1,26 @@
+@layouts.app({ title: 'Flashcard' })
+  <div class="page page--narrow">
+    <header class="page__header">
+      <div>
+        <h1 class="page__title">Flashcard</h1>
+        <p class="page__description">Deck : {{ flashcard.deck.title }}</p>
+      </div>
+    </header>
+
+    <div class="flashcard-detail">
+      <p class="flashcard-detail__label">Question</p>
+      <p class="flashcard-detail__text">{{ flashcard.question }}</p>
+      <p class="flashcard-detail__label">Réponse</p>
+      <p class="flashcard-detail__text">{{ flashcard.answer }}</p>
+    </div>
+
+    <div class="form-actions">
+      <a href="{{ urlFor('deck-details', { id: flashcard.deckId }) }}" class="btn btn--ghost">
+        Retour au deck
+      </a>
+      <a href="{{ urlFor('edit-flashcard', { id: flashcard.id }) }}" class="btn btn--primary">
+        Modifier
+      </a>
+    </div>
+  </div>
+@end
