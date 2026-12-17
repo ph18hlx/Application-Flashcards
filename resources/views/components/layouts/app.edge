@@ -1,12 +1,8 @@
-{{--
-  Top-level app navigation. Add an entry here for every new area of your
-  app, and it shows up in the navigation bar with its active state handled.
---}}
-@let(nav = [{ label: 'Dashboard', route: 'dashboard', icon: 'lucide:house' }])
+{{-- Layout des pages quand l'utilisateur est connecté --}}
 @let(pageTitle = $props.get('title'))
 <!DOCTYPE html>
 <html
-  lang="en-us"
+  lang="fr"
   data-theme="{{
     request.plainCookie('app_theme', {
       defaultValue: 'light',
@@ -17,35 +13,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ pageTitle ? `${pageTitle} - AdonisJS` : 'AdonisJS — Starter Kit' }}</title>
+    <title>{{ pageTitle ? `${pageTitle} - Flashcards` : 'Flashcards' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
   <body>
     <header class="header header--bar">
       <div class="header__inner">
-        @!logo({ size: 28 })
+        <a href="{{ urlFor('home') }}" class="wordmark">Flashcards</a>
         <div class="header__right">
+          <span class="user-name">{{ auth.user.email }}</span>
           @!themeToggle()
-          @form({ route: 'session.destroy', method: 'POST' })
-            <button type="submit" class="btn btn--secondary btn--sm">
-              @svg('lucide:log-out', { width: 15, height: 15 })
-              Log out
-            </button>
-          @end
+          <form action="{{ urlFor('logout') }}" method="POST">
+            <button type="submit" class="btn btn--secondary btn--sm">Déconnexion</button>
+          </form>
         </div>
       </div>
     </header>
 
     <nav class="subnav">
       <div class="subnav__inner">
-        @each(item in nav)
-          @navLink({ route: item.route, class: 'subnav__item' })
-            @if(item.icon)
-              @svg(item.icon, { width: 14, height: 14 })
-            @end
-            {{ item.label }}
-          @end
+        @navLink({ route: 'decks', class: 'subnav__item', exact: true })
+          Decks publiés
+        @end
+        @navLink({ route: 'my-decks', class: 'subnav__item' })
+          Mes decks
+        @end
+        @navLink({ route: 'add-deck', class: 'subnav__item' })
+          Ajouter un deck
         @end
       </div>
     </nav>

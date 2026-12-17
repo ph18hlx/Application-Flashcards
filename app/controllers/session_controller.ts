@@ -2,35 +2,30 @@ import User from '#models/user'
 import { loginValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
 
-/**
- * SessionController handles user authentication and session management.
- * It provides methods for displaying the login page, authenticating users,
- * and logging out.
- */
 export default class SessionController {
-  /**
-   * Display the login page
-   */
+  // afficher la page de connexion
   async create({ view }: HttpContext) {
     return view.render('pages/auth/login')
   }
 
-  /**
-   * Authenticate user credentials and create a new session
-   */
-  async store({ request, auth, response }: HttpContext) {
+  // connecter l'utilisateur
+  async store({ request, auth, response, session }: HttpContext) {
     const { email, password } = await request.validateUsing(loginValidator)
-    const user = await User.verifyCredentials(email, password)
 
-    await auth.use('web').login(user)
-    response.redirect().toRoute('dashboard')
+    try {
+      const user = await User.verifyCredentials(email, password)
+      await auth.use('web').login(user)
+    } catch (error) {
+      session.flash('error', 'Email ou mot de passe incorrect')
+      return response.redirect().back()
+    }
+
+    return response.redirect().toRoute('home')
   }
 
-  /**
-   * Log out the current user and destroy their session
-   */
+  // déconnecter l'utilisateur
   async destroy({ auth, response }: HttpContext) {
     await auth.use('web').logout()
-    response.redirect().toRoute('session.create')
+    return response.redirect().toRoute('login')
   }
 }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html
-  lang="en-us"
+  lang="fr"
   data-theme="{{
     request.plainCookie('app_theme', {
       defaultValue: 'light',
@@ -11,14 +11,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AdonisJS — Starter Kit</title>
+    <title>Flashcards</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
   <body>
     <div class="auth">
       <div class="auth__form-col">
-        @!logo({ size: 28 })
+        <a href="{{ urlFor('home') }}" class="wordmark">Flashcards</a>
         <div class="auth__form-wrap">{{{ await $slots.main() }}}</div>
         <div style="height: 20px;"></div>
       </div>
@@ -28,22 +28,7 @@
           @!themeToggle()
         </div>
 
-        <p class="auth__quote">Auth, kept intentionally minimal so you can build it your way.</p>
-
-        <div>
-          <div class="pitch__t">Looking for production-ready auth?</div>
-          <p class="pitch__p">
-            Check out Feature packs, production-ready full-stack components from the creator of AdonisJS.
-          </p>
-          <a
-            class="il pitch__a"
-            href="https://plus.adonisjs.com/feature-packs"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Explore Feature packs →
-          </a>
-        </div>
+        <p class="auth__quote">Apprenez de manière ludique avec vos propres flashcards.</p>
       </aside>
     </div>
     @include('partials/flash_alerts')
