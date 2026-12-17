@@ -13,6 +13,12 @@
         <p class="page__description">{{ deck.description }}</p>
       </div>
       <div class="page__actions">
+        @if(deck.flashcards.length > 0)
+          <a href="{{ urlFor('play-deck', { id: deck.id }) }}" class="btn btn--secondary btn--sm">
+            Jouer
+          </a>
+        @end
+
         <a href="{{ urlFor('edit-deck', { id: deck.id }) }}" class="btn btn--secondary btn--sm">
           Modifier le deck
         </a>

@@ -136,4 +136,28 @@ export default class DecksController {
     return response.redirect().back()
   }
 
+  // jouer un deck
+  async play({ params, view, auth, response, session }: HttpContext) {
+    const deck = await Deck.findOrFail(params.id)
+
+    // on peut jouer un deck publié, ou son propre deck
+    if (!deck.isPublished && !canManage(auth.user!, deck)) {
+      session.flash('error', "Ce deck n'est pas publié")
+      return response.redirect().toRoute('decks')
+    }
+
+    await deck.load('flashcards')
+
+    if (deck.flashcards.length === 0) {
+      session.flash('error', "Ce deck n'a pas encore de cartes")
+      return response.redirect().back()
+    }
+
+    // on envoie seulement les questions et les réponses à la vue
+    const cards = deck.flashcards.map((card) => {
+      return { question: card.question, answer: card.answer }
+    })
+
+    return view.render('pages/decks/play', { deck, cards })
+  }
 }

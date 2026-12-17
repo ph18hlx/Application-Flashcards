@@ -19,6 +19,11 @@
               carte(s) - par
               {{ deck.user.email }}
             </p>
+            <div class="deck-card__actions">
+              <a href="{{ urlFor('play-deck', { id: deck.id }) }}" class="btn btn--primary btn--sm">
+                Jouer
+              </a>
+            </div>
           </article>
         @end
       </div>

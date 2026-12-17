@@ -19,6 +19,7 @@ export type ScannedRoutes = {
     'update-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'publish-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'play-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'add-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'store-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'flashcard-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -35,6 +36,7 @@ export type ScannedRoutes = {
     'add-deck': { paramsTuple?: []; params?: {} }
     'deck-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'edit-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'play-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'add-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'flashcard-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'edit-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -48,6 +50,7 @@ export type ScannedRoutes = {
     'add-deck': { paramsTuple?: []; params?: {} }
     'deck-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'edit-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'play-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'add-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'flashcard-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'edit-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
