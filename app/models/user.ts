@@ -2,17 +2,18 @@ import { UserSchema } from '#database/schema'
 import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
+import { hasMany } from '@adonisjs/lucid/orm'
+import type { HasMany } from '@adonisjs/lucid/types/relations'
+import Deck from '#models/deck'
 
-/**
- * User model represents a user in the application.
- * It extends UserSchema and includes authentication capabilities
- * through the withAuthFinder mixin.
- */
+// Un utilisateur de l'application. Un admin (isAdmin = true) peut gérer tous les decks
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
+  // un utilisateur possède plusieurs decks
+  @hasMany(() => Deck)
+  declare decks: HasMany<typeof Deck>
+
   /**
-   * Get the user's initials from their full name or email.
-   * Returns the first letter of first and last name if available,
-   * otherwise returns the first two characters of the email username.
+   * Initiales à partir du nom complet ou de l'email
    */
   get initials() {
     const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
