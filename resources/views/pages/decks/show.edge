@@ -1,0 +1,45 @@
+@layouts.app({ title: deck.title })
+  <div class="page">
+    <header class="page__header">
+      <div>
+        <h1 class="page__title">
+          {{ deck.title }}
+        </h1>
+        <p class="page__description">{{ deck.description }}</p>
+      </div>
+      <div class="page__actions">
+        <a href="{{ urlFor('edit-deck', { id: deck.id }) }}" class="btn btn--secondary btn--sm">
+          Modifier le deck
+        </a>
+      </div>
+    </header>
+
+    <h2 class="section-title">Flashcards ({{ deck.flashcards.length }})</h2>
+    @if(deck.flashcards.length === 0)
+      <p class="empty-text">
+        Ce deck n'a pas encore de cartes.
+      </p>
+    @else
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Réponse</th>
+          </tr>
+        </thead>
+        <tbody>
+          @each(flashcard in deck.flashcards)
+            <tr>
+              <td>{{ flashcard.question }}</td>
+              <td>{{ flashcard.answer }}</td>
+            </tr>
+          @end
+        </tbody>
+      </table>
+    @end
+
+    <p style="margin-top: 24px;">
+      <a href="{{ urlFor('my-decks') }}" class="il">Retour à mes decks</a>
+    </p>
+  </div>
+@end

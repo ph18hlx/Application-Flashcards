@@ -22,8 +22,8 @@
         <div class="header__right">
           @!themeToggle()
           @if(auth?.user)
-            @link({ route: 'home', class: 'btn btn--primary btn--sm' })
-              Accueil
+            @link({ route: 'my-decks', class: 'btn btn--primary btn--sm' })
+              Mes decks
             @end
           @else
             @link({ route: 'login', class: 'btn btn--ghost btn--sm' })

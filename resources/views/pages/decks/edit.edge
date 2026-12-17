@@ -1,0 +1,47 @@
+@layouts.app({ title: 'Modifier le deck' })
+  <div class="page page--narrow">
+    <header class="page__header">
+      <div>
+        <h1 class="page__title">Modifier le deck</h1>
+      </div>
+    </header>
+
+    <form
+      action="{{ urlFor('update-deck', { id: deck.id }) }}"
+      method="POST"
+      class="form"
+    >
+      <div class="field">
+        <label for="title" class="field__label">Titre *</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="field__input"
+          value="{{ old('title') || deck.title }}"
+        />
+        @if(flashMessages.has('inputErrorsBag.title'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.title')[0] }}</p>
+        @end
+      </div>
+
+      <div class="field">
+        <label for="description" class="field__label">Description *</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          class="field__input"
+        >{{ old('description') || deck.description }}</textarea>
+        @if(flashMessages.has('inputErrorsBag.description'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.description')[0] }}</p>
+        @end
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ urlFor('deck-details', { id: deck.id }) }}" class="btn btn--ghost">Annuler</a>
+        <button type="submit" class="btn btn--primary">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+@end

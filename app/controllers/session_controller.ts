@@ -20,7 +20,7 @@ export default class SessionController {
       return response.redirect().back()
     }
 
-    return response.redirect().toRoute('home')
+    return response.redirect().toRoute('my-decks')
   }
 
   // déconnecter l'utilisateur

@@ -1,0 +1,44 @@
+@layouts.app({ title: 'Ajouter un deck' })
+  <div class="page page--narrow">
+    <header class="page__header">
+      <div>
+        <h1 class="page__title">Ajouter un deck</h1>
+        <p class="page__description">Un deck regroupe des flashcards sur un même thème.</p>
+      </div>
+    </header>
+
+    <form action="{{ urlFor('store-deck') }}" method="POST" class="form">
+      <div class="field">
+        <label for="title" class="field__label">Titre *</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="field__input"
+          value="{{ old('title') || '' }}"
+        />
+        @if(flashMessages.has('inputErrorsBag.title'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.title')[0] }}</p>
+        @end
+      </div>
+
+      <div class="field">
+        <label for="description" class="field__label">Description *</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          class="field__input"
+        >{{ old('description') || '' }}</textarea>
+        @if(flashMessages.has('inputErrorsBag.description'))
+          <p class="field__error">{{ flashMessages.get('inputErrorsBag.description')[0] }}</p>
+        @end
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ urlFor('my-decks') }}" class="btn btn--ghost">Annuler</a>
+        <button type="submit" class="btn btn--primary">Créer le deck</button>
+      </div>
+    </form>
+  </div>
+@end

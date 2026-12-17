@@ -10,21 +10,40 @@ export type ScannedRoutes = {
     'login': { paramsTuple?: []; params?: {} }
     'login.store': { paramsTuple?: []; params?: {} }
     'logout': { paramsTuple?: []; params?: {} }
+    'decks': { paramsTuple?: []; params?: {} }
+    'my-decks': { paramsTuple?: []; params?: {} }
+    'add-deck': { paramsTuple?: []; params?: {} }
+    'store-deck': { paramsTuple?: []; params?: {} }
+    'deck-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'edit-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'home': { paramsTuple?: []; params?: {} }
     'signup': { paramsTuple?: []; params?: {} }
     'login': { paramsTuple?: []; params?: {} }
+    'decks': { paramsTuple?: []; params?: {} }
+    'my-decks': { paramsTuple?: []; params?: {} }
+    'add-deck': { paramsTuple?: []; params?: {} }
+    'deck-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'edit-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
     'signup': { paramsTuple?: []; params?: {} }
     'login': { paramsTuple?: []; params?: {} }
+    'decks': { paramsTuple?: []; params?: {} }
+    'my-decks': { paramsTuple?: []; params?: {} }
+    'add-deck': { paramsTuple?: []; params?: {} }
+    'deck-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'edit-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
-    'signup.store': { paramsTuple?: []; params?: {} }
-    'login.store': { paramsTuple?: []; params?: {} }
     'logout': { paramsTuple?: []; params?: {} }
+    'store-deck': { paramsTuple?: []; params?: {} }
+    'update-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {
