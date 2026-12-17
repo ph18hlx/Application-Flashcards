@@ -72,36 +72,6 @@ export default defineConfig({
 
   /*
   |--------------------------------------------------------------------------
-  | Tests
-  |--------------------------------------------------------------------------
-  |
-  | List of test suites to organize tests by their type. Feel free to remove
-  | and add additional suites.
-  |
-  */
-  tests: {
-    suites: [
-      {
-        files: ['tests/unit/**/*.spec.ts'],
-        name: 'unit',
-        timeout: 2000,
-      },
-      {
-        files: ['tests/functional/**/*.spec.ts'],
-        name: 'functional',
-        timeout: 30000,
-      },
-      {
-        files: ['tests/browser/**/*.spec.ts'],
-        name: 'browser',
-        timeout: 300000,
-      },
-    ],
-    forceExit: false,
-  },
-
-  /*
-  |--------------------------------------------------------------------------
   | Meta files
   |--------------------------------------------------------------------------
   |

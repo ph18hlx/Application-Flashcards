@@ -11,13 +11,4 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   // un utilisateur possède plusieurs decks
   @hasMany(() => Deck)
   declare decks: HasMany<typeof Deck>
-
-  // initiales à partir du nom complet ou de l'email
-  get initials() {
-    const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
-    if (first && last) {
-      return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
-    }
-    return `${first.slice(0, 2)}`.toUpperCase()
-  }
 }

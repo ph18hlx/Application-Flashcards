@@ -1,15 +1,7 @@
 {{-- Layout des pages quand l'utilisateur est connecté --}}
 @let(pageTitle = $props.get('title'))
 <!DOCTYPE html>
-<html
-  lang="fr"
-  data-theme="{{
-    request.plainCookie('app_theme', {
-      defaultValue: 'light',
-      encoded: false,
-    })
-  }}"
->
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,7 +15,6 @@
         <a href="{{ urlFor('home') }}" class="wordmark">Flashcards</a>
         <div class="header__right">
           <span class="user-name">{{ auth.user.email }}</span>
-          @!themeToggle()
           <form action="{{ urlFor('logout') }}" method="POST">
             <button type="submit" class="btn btn--secondary btn--sm">Déconnexion</button>
           </form>
