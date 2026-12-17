@@ -40,6 +40,7 @@ router
     router.get('/decks/:id/edit', [DecksController, 'edit']).as('edit-deck')
     router.post('/decks/:id/update', [DecksController, 'update']).as('update-deck')
     router.post('/decks/:id/delete', [DecksController, 'destroy']).as('delete-deck')
+    router.post('/decks/:id/publish', [DecksController, 'publish']).as('publish-deck')
 
     // flashcards
     router.get('/decks/:id/flashcard/add', [FlashcardsController, 'create']).as('add-flashcard')

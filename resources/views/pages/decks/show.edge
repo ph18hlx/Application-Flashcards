@@ -4,6 +4,11 @@
       <div>
         <h1 class="page__title">
           {{ deck.title }}
+          @if(deck.isPublished)
+            <span class="badge badge--ok">publié</span>
+          @else
+            <span class="badge">non publié</span>
+          @end
         </h1>
         <p class="page__description">{{ deck.description }}</p>
       </div>
@@ -11,6 +16,11 @@
         <a href="{{ urlFor('edit-deck', { id: deck.id }) }}" class="btn btn--secondary btn--sm">
           Modifier le deck
         </a>
+        @if(!deck.isPublished)
+          <form action="{{ urlFor('publish-deck', { id: deck.id }) }}" method="POST">
+            <button type="submit" class="btn btn--secondary btn--sm">Publier</button>
+          </form>
+        @end
         <a href="{{ urlFor('add-flashcard', { id: deck.id }) }}" class="btn btn--primary btn--sm">
           Ajouter une flashcard
         </a>
@@ -20,7 +30,7 @@
     <h2 class="section-title">Flashcards ({{ deck.flashcards.length }})</h2>
     @if(deck.flashcards.length === 0)
       <p class="empty-text">
-        Ce deck n'a pas encore de cartes.
+        Ce deck n'a pas encore de cartes. Un deck sans cartes ne peut pas être publié.
       </p>
     @else
       <table class="table">

@@ -101,6 +101,12 @@ export default class FlashcardsController {
 
     await flashcard.delete()
 
+    // si le deck n'a plus de cartes, il ne peut plus être publié
+    await deck.load('flashcards')
+    if (deck.flashcards.length === 0 && deck.isPublished) {
+      deck.isPublished = false
+      await deck.save()
+    }
 
     session.flash('success', 'La flashcard a été supprimée')
     return response.redirect().toRoute('deck-details', { id: deck.id })

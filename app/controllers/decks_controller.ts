@@ -113,4 +113,27 @@ export default class DecksController {
     return response.redirect().toRoute('my-decks')
   }
 
+  // publier un deck
+  async publish({ params, response, auth, session }: HttpContext) {
+    const deck = await Deck.findOrFail(params.id)
+
+    if (!canManage(auth.user!, deck)) {
+      session.flash('error', "Vous n'avez pas le droit de publier ce deck")
+      return response.redirect().toRoute('my-decks')
+    }
+
+    // un deck ne peut pas être publié sans cartes
+    await deck.load('flashcards')
+    if (deck.flashcards.length === 0) {
+      session.flash('error', 'Un deck ne peut pas être publié sans cartes')
+      return response.redirect().back()
+    }
+
+    deck.isPublished = true
+    await deck.save()
+
+    session.flash('success', 'Le deck a été publié')
+    return response.redirect().back()
+  }
+
 }

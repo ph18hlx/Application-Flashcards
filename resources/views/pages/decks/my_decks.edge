@@ -3,7 +3,7 @@
     <header class="page__header">
       <div>
         <h1 class="page__title">{{ auth.user.isAdmin ? 'Tous les decks' : 'Mes decks' }}</h1>
-        <p class="page__description">Créez, modifiez ou supprimez vos decks.</p>
+        <p class="page__description">Créez, modifiez, publiez ou supprimez vos decks.</p>
       </div>
       <div class="page__actions">
         <a href="{{ urlFor('add-deck') }}" class="btn btn--primary btn--sm">Ajouter un deck</a>
@@ -17,6 +17,11 @@
           <article class="deck-card">
             <h2 class="deck-card__title">
               {{ deck.title }}
+              @if(deck.isPublished)
+                <span class="badge badge--ok">publié</span>
+              @else
+                <span class="badge">non publié</span>
+              @end
             </h2>
             <p class="deck-card__text">{{ deck.description }}</p>
             <p class="deck-card__info">
@@ -42,6 +47,12 @@
               >
                 Modifier
               </a>
+
+              @if(!deck.isPublished)
+                <form action="{{ urlFor('publish-deck', { id: deck.id }) }}" method="POST">
+                  <button type="submit" class="btn btn--secondary btn--sm">Publier</button>
+                </form>
+              @end
 
               <form
                 action="{{ urlFor('delete-deck', { id: deck.id }) }}"

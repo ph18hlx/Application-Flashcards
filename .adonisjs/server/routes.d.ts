@@ -18,6 +18,7 @@ export type ScannedRoutes = {
     'edit-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'publish-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'add-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'store-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'flashcard-details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -56,6 +57,7 @@ export type ScannedRoutes = {
     'store-deck': { paramsTuple?: []; params?: {} }
     'update-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'publish-deck': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'store-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete-flashcard': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
