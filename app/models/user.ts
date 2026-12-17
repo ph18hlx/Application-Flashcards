@@ -12,9 +12,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   @hasMany(() => Deck)
   declare decks: HasMany<typeof Deck>
 
-  /**
-   * Initiales à partir du nom complet ou de l'email
-   */
+  // initiales à partir du nom complet ou de l'email
   get initials() {
     const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
     if (first && last) {

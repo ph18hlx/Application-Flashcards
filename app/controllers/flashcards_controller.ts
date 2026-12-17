@@ -1,20 +1,14 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Deck from '#models/deck'
 import Flashcard from '#models/flashcard'
-import type User from '#models/user'
 import { flashcardValidator } from '#validators/flashcard'
-
-// vérifie si l'utilisateur est le propriétaire du deck ou un admin
-function canManage(user: User, deck: Deck) {
-  return user.isAdmin || deck.userId === user.id
-}
 
 export default class FlashcardsController {
   // afficher le formulaire pour ajouter une flashcard dans un deck
   async create({ params, view, auth, response, session }: HttpContext) {
     const deck = await Deck.findOrFail(params.id)
 
-    if (!canManage(auth.user!, deck)) {
+    if (!deck.canBeManagedBy(auth.user!)) {
       session.flash('error', "Vous n'avez pas le droit de modifier ce deck")
       return response.redirect().toRoute('my-decks')
     }
@@ -26,7 +20,7 @@ export default class FlashcardsController {
   async store({ params, request, response, auth, session }: HttpContext) {
     const deck = await Deck.findOrFail(params.id)
 
-    if (!canManage(auth.user!, deck)) {
+    if (!deck.canBeManagedBy(auth.user!)) {
       session.flash('error', "Vous n'avez pas le droit de modifier ce deck")
       return response.redirect().toRoute('my-decks')
     }
@@ -48,7 +42,7 @@ export default class FlashcardsController {
     const flashcard = await Flashcard.findOrFail(params.id)
     await flashcard.load('deck')
 
-    if (!canManage(auth.user!, flashcard.deck)) {
+    if (!flashcard.deck.canBeManagedBy(auth.user!)) {
       session.flash('error', "Vous n'avez pas accès à cette flashcard")
       return response.redirect().toRoute('my-decks')
     }
@@ -61,7 +55,7 @@ export default class FlashcardsController {
     const flashcard = await Flashcard.findOrFail(params.id)
     await flashcard.load('deck')
 
-    if (!canManage(auth.user!, flashcard.deck)) {
+    if (!flashcard.deck.canBeManagedBy(auth.user!)) {
       session.flash('error', "Vous n'avez pas le droit de modifier cette flashcard")
       return response.redirect().toRoute('my-decks')
     }
@@ -74,7 +68,7 @@ export default class FlashcardsController {
     const flashcard = await Flashcard.findOrFail(params.id)
     await flashcard.load('deck')
 
-    if (!canManage(auth.user!, flashcard.deck)) {
+    if (!flashcard.deck.canBeManagedBy(auth.user!)) {
       session.flash('error', "Vous n'avez pas le droit de modifier cette flashcard")
       return response.redirect().toRoute('my-decks')
     }
@@ -94,7 +88,7 @@ export default class FlashcardsController {
     await flashcard.load('deck')
     const deck = flashcard.deck
 
-    if (!canManage(auth.user!, deck)) {
+    if (!deck.canBeManagedBy(auth.user!)) {
       session.flash('error', "Vous n'avez pas le droit de supprimer cette flashcard")
       return response.redirect().toRoute('my-decks')
     }

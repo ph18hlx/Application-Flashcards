@@ -25,7 +25,7 @@
             </h2>
             <p class="deck-card__text">{{ deck.description }}</p>
             <p class="deck-card__info">
-              {{ deck.$extras.flashcards_count }}
+              {{ deck.flashcards.length }}
                carte(s)
 
               @if(auth.user.isAdmin)

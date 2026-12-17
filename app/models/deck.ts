@@ -13,4 +13,9 @@ export default class Deck extends DeckSchema {
   // le deck contient plusieurs flashcards
   @hasMany(() => Flashcard)
   declare flashcards: HasMany<typeof Flashcard>
+
+  // vérifie si l'utilisateur est le propriétaire du deck ou un admin
+  canBeManagedBy(user: User) {
+    return user.isAdmin || this.userId === user.id
+  }
 }
